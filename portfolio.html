@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nayum Sayyad — Data Analyst & Aspiring Data Engineer</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* === COLOR PALETTE & VARIABLES === */
+  :root {
+    --bg-dark: #05010E;
+    --bg-darker: #030014;
+    --bg-card: #1E0755;
+    --primary: #632AC2;          /* main accent purple */
+    --accent: #9667DE;           /* secondary accent */
+    --text-light: #E2E0EC;
+    --text-muted: #A9A0BA;
+    --shadow-glow: 0 0 15px rgba(99, 42, 194, 0.6);
+    --radius: 14px;
+    --max-width: 1100px;
+    --transition-fast: 0.25s ease-in-out;
+  }
+
+  /* === GLOBAL RESET & BASE === */
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  a:hover, a:focus {
+    color: var(--accent);
+  }
+
+  /* === CONTAINER === */
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* === HEADER & NAVIGATION === */
+  header {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-darker);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    z-index: 1000;
+  }
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 12px 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--text-light);
+    box-shadow: var(--shadow-glow);
+    font-family: 'Poppins', sans-serif;
+  }
+  .brand h4 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-light);
+  }
+  .brand .subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  nav a {
+    margin-left: 24px;
+    font-weight: 500;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* === HERO SECTION === */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 40px;
+    align-items: center;
+    padding: 80px 24px;
+    background: linear-gradient(135deg, var(--bg-darker), var(--bg-dark));
+    border-radius: var(--radius);
+    box-shadow: 0 0 40px rgba(99, 42, 194, 0.3);
+  }
+  .hero-left {
+    max-width: 680px;
+  }
+  .hero-left .kicker {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg-darker);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .hero-left h1 {
+    font-size: 3rem;
+    margin: 0 0 20px;
+    font-weight: 700;
+    color: var(--text-light);
+  }
+  .hero-left p.lead {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+  }
+  .cta-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: var(--primary);
+    color: var(--text-light);
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(99, 42, 194, 0.4);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    user-select: none;
+    border: none;
+  }
+  .btn:hover, .btn:focus {
+    background-color: var(--accent);
+    box-shadow: 0 0 35px var(--accent);
+    transform: translateY(-3px);
+    outline: none;
+  }
+  .btn.secondary {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+  }
+  .btn.secondary:hover, .btn.secondary:focus {
+    background-color: var(--primary);
+    color: var(--text-light);
+    border-color: var(--accent);
+    box-shadow: 0 0 35px var(--accent);
+  }
+  .hero-left .contact-info {
+    margin-top: 24px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .hero-left .contact-info a {
+    color: var(--primary);
+  }
+  .hero-right {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 15px 35px rgba(99, 42, 194, 0.25);
+  }
+  .hero-right .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .hero-right .profile-initials {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-glow);
+    user-select: none;
+  }
+  .hero-right .profile-info strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .hero-right .profile-info .muted {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .hero-right .summary-card {
+    background-color: #2F1D6E;
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.4;
+    box-shadow: 0 10px 25px rgba(99, 42, 194, 0.35);
+  }
+  .hero-right .skill-cards {
+    display: flex;
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .skill-card {
+    flex: 1;
+    background: linear-gradient(135deg, #4F31A6, #6831A6);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(104, 49, 166, 0.6);
+    color: var(--text-light);
+    text-align: center;
+  }
+  .skill-card strong {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .skill-card .level {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* === SECTIONS (about, skills, projects, etc) === */
+  section {
+    padding: 60px 24px;
+  }
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .section-title h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .section-title p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* === CARDS === */
+  .card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px 26px;
+    box-shadow: 0 15px 30px rgba(99, 42, 194, 0.15);
+    margin-bottom: 24px;
+    color: var(--text-light);
+  }
+  .card p, .card li {
+    color: var(--text-muted);
+  }
+  .card ul {
+    padding-left: 20px;
+  }
+
+  /* === SKILLS LIST === */
+  .skills-list {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .skill-badge {
+    background: rgba(150, 103, 222, 0.2);
+    padding: 8px 16px;
+    border-radius: 9999px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(150, 103, 222, 0.5);
+    transition: background-color 0.3s ease;
+  }
+  .skill-badge:hover {
+    background-color: var(--accent);
+    color: var(--text-light);
+    border-color: var(--accent);
+    cursor: default;
+  }
+
+  /* === PROJECTS GRID === */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+  }
+  .project {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: var(--bg-darker);
+    box-shadow: 0 20px 50px rgba(99, 42, 194, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .project:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 60px var(--accent);
+  }
+  .project img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+  .project .meta {
+    padding: 16px 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0));
+  }
+  .project .meta h3 {
+    margin: 0 0 8px;
+    color: var(--text-light);
+  }
+  .project .meta p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .project .meta .tech {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .project .btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    border-radius: var(--radius);
+    box-shadow: none;
+    display: inline-block;
+    background: var(--primary);
+  }
+  .project .btn:hover {
+    background: var(--accent);
+    box-shadow: 0 0 25px var(--accent);
+  }
+
+  /* === TIMELINE === */
+  .timeline {
+    position: relative;
+    padding-left: 26px;
+    border-left: 3px solid var(--primary);
+  }
+  .timeline-item {
+    margin-bottom: 30px;
+    color: var(--text-light);
+  }
+  .timeline-item strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+  }
+  .timeline-item em {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .timeline-item p {
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* === CERTIFICATIONS LIST === */
+  #certifications ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  #certifications ul li {
+    background: rgba(150, 103, 222, 0.15);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: var(--radius);
+    color: var(--primary);
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  #certifications ul li:hover {
+    background-color: var(--accent);
+    color: var(--text-light);
+    cursor: default;
+  }
+
+  /* === EDUCATION CARD === */
+  #education .card {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  #education strong {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  #education em {
+    display: block;
+    margin: 6px 0 12px;
+    color: var(--accent);
+  }
+
+  /* === CONTACT FORM === */
+  #contact form {
+    background: var(--bg-card);
+    padding: 30px 26px;
+    border-radius: var(--radius);
+    box-shadow: 0 15px 40px rgba(99, 42, 194, 0.3);
+    max-width: 600px;
+  }
+  #contact form .row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  #contact form input,
+  #contact form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: none;
+    font-size: 1rem;
+    color: var(--bg-darker);
+    font-weight: 500;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.15);
+    transition: box-shadow 0.3s ease;
+  }
+  #contact form input:focus,
+  #contact form textarea:focus {
+    outline: none;
+    box-shadow: 0 0 8px var(--primary);
+  }
+  #contact form textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  #contact form button.btn {
+    margin-top: 24px;
+    width: 100%;
+    font-size: 1.1rem;
+  }
+  #formStatus {
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    min-height: 1.5em;
+  }
+
+  /* === FOOTER === */
+  footer {
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-top: 1px solid #31155c;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 980px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 60px 24px;
+    }
+    .hero-right {
+      margin-top: 40px;
+    }
+    nav a {
+      margin-left: 14px;
+      font-size: 0.9rem;
+    }
+  }
+  @media (max-width: 620px) {
+    nav a {
+      display: none;
+    }
+    .skills-list {
+      justify-content: center;
+    }
+  }
+
+  /* === ANIMATIONS: reveal on scroll & pulse === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.show {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px var(--primary);
+    }
+    50% {
+      box-shadow: 0 0 35px var(--accent);
+    }
+  }
+  .profile-initials {
+    animation: pulse-glow 3s infinite ease-in-out;
+  }
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="logo">NS</div>
+      <div>
+        <h4>Nayum Sayyad</h4>
+        <div class="subtitle">Data Analyst · Aspiring Data Engineer &amp; SQL Developer</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero container" id="hero">
+  <div class="hero-left reveal">
+    <span class="kicker">AI-Powered Data Insights</span>
+    <h1>Empowering Business Decisions Through Data Analytics</h1>
+    <p class="lead">
+      I am Nayum Sayyad, a passionate data analyst currently pursuing my Bachelor of Computer Science (B.C.S). Skilled in SQL, Python, and data visualization, I transform complex data into actionable insights to help businesses grow.
+    </p>
+
+    <div class="cta-row">
+      <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+      <a href="https://github.com/Nayumsayyad/PowerBi-Projects" class="btn secondary">See Projects</a>
+    </div>
+
+    <div class="contact-info" style="margin-top: 36px;">
+      <strong>Email:</strong> <a href="mailto:nayumsayyad@gmail.com">nayumsayyad35@gmail.com</a><br />
+      <strong>Phone:</strong> +91 7020259947<br />
+      <strong>Location:</strong> Latur ,Maharashtra
+    </div>
+  </div>
+
+  <aside class="hero-right reveal">
+    <div class="profile-header">
+      <div class="profile-initials">NS</div>
+      <div class="profile-info">
+        <strong>Nayum Sayyad</strong>
+        <span class="muted">Data Analyst & Aspiring Data Engineer</span>
+      </div>
+    </div>
+    <div class="summary-card">
+      <p>
+        Experienced in SQL database querying, Python programming, data visualization tools, and basic data engineering concepts. Strong analytical and problem-solving skills, with a drive to grow in data engineering and machine learning.
+      </p>
+    </div>
+
+    <div class="skill-cards" style="margin-top: 26px;">
+      <div class="skill-card">
+        <strong>SQL</strong>
+        <div class="level">Intermediate</div>
+      </div>
+      <div class="skill-card">
+        <strong>Python</strong>
+        <div class="level">Intermediate</div>
+      </div>
+      <div class="skill-card">
+        <strong>Data Visualization</strong>
+        <div class="level">Intermediate</div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container reveal">
+  <div class="section-title">
+    <h2>About Me</h2>
+    <p>Get to know my background and passion for data.</p>
+  </div>
+  <div class="card">
+    <p>
+      Hello! I'm Nayum, a B.C.S student with a deep interest in data analytics and engineering. I love working with databases, SQL, and Python to unlock meaningful insights. I'm enthusiastic about leveraging AI and automation to improve marketing and business analytics.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="container reveal">
+  <div class="section-title">
+    <h2>Skills</h2>
+    <p>Technical skills and tools I work with.</p>
+  </div>
+  <div class="skills-list">
+    <span class="skill-badge">SQL</span>
+    <span class="skill-badge">PostgreSQL</span>
+    <span class="skill-badge">MySQL</span>
+    <span class="skill-badge">Python</span>
+    <span class="skill-badge">Pandas</span>
+    <span class="skill-badge">NumPy</span>
+    <span class="skill-badge">Data Visualization</span>
+    <span class="skill-badge">Tableau</span>
+    <span class="skill-badge">Power BI</span>
+    <span class="skill-badge">Git</span>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="container reveal">
+  <div class="section-title">
+    <h2>Projects</h2>
+    <p>Some projects showcasing my skills and learning journey.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Data Dashboard" />
+      <div class="meta">
+        <h3>HR Analytics Dashboard</h3>
+        <p>A dashboard built using SQL and Power BI for HR Analytics.</p>
+        <span class="tech">SQL, Power BI, Data Visualization</span><br />
+        <a href="https://github.com/Nayumsayyad/PowerBi-Projects" class="btn" target="_blank" rel="noopener noreferrer">View Project</a>
+      </div>
+    </div>
+    <div class="project">
+      <img src="https://media.istockphoto.com/id/1356114754/photo/mutating-virus-variant.jpg?s=1024x1024&w=is&k=20&c=T1xLoMYbm7yJ1HTQClEgy-78-kia-B7PNU-snb9fVHE=" alt="Python Automation" />
+      <div class="meta">
+        <h3>COVID-19 Data Analysis</h3>
+        <p>Interactive COVID-19 Data Analysis & Power BI Dashboard</p>
+        <span class="tech">PANDAS ,PostgreSQL, POWER BI</span><br />
+        <a href="https://github.com/Nayumsayyad/Covid19-data-analysis.git" class="btn" target="_blank" rel="noopener noreferrer">View Project</a>
+      </div>
+    </div>
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Data Engineering Pipeline" />
+      <div class="meta">
+        <h3>Data Engineering Pipeline</h3>
+        <p>Basic pipeline built using PostgreSQL and Airflow for batch data processing.</p>
+        <span class="tech">PostgreSQL, Airflow, ETL</span><br />
+        <a href="#" class="btn" target="_blank" rel="noopener noreferrer">View Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="container reveal">
+  <div class="section-title">
+    <h2>Education</h2>
+    <p>My academic background and achievements.</p>
+  </div>
+  <div class="card">
+    <strong>Bachelor of Computer Science (Bsc(CS))</strong>
+    <em>Swami Ramanand Teerth Marathwada University,Nanded , 2024-2027 - Present</em>
+    <p>Currently pursuing with focus on database management, programming, and data structures.</p>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="container reveal">
+  <div class="section-title">
+    <h2>Certifications</h2>
+    <p>certifications completed.</p>
+  </div>
+  <ul>
+    <li><a href="https://trainings.internshala.com/view_certificate/3ewujdv9ruq/h8u4r9vt63y/" target="_blank" rel="noopener noreferrer">SQL for data analytics (by Internshala & NSDC)</a></li>
+    <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/T6kdcdKSTfg2aotxT/hzmoNKtzvAzXsEqx8_T6kdcdKSTfg2aotxT_N4fMRDiGFjNYjwdxe_1735122086573_completion_certificate.pdf" target="_blank" rel="noopener noreferrer">Data Analytics and Visualization Job Simulation (by Accenture)</a></li>
+    <li><a href="https://www.udemy.com/certificate/UC-61c4599e-82b4-4bac-8a64-354bfe405033/" target="_blank" rel="noopener noreferrer">Data Science: Python for Data Analysis Full Bootcamp (by UDEMY)</a></li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container reveal">
+  <div class="section-title">
+    <h2>Contact Me</h2>
+    <p>Feel free to reach out for opportunities or collaboration.</p>
+  </div>
+  <form id="contactForm" onsubmit="return handleSubmit(event)">
+    <div class="row">
+      <input type="text" name="name" id="name" placeholder="Your Name" required />
+      <input type="email" name="email" id="email" placeholder="Your Email" required />
+    </div>
+    <textarea name="message" id="message" placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn">Send Message</button>
+    <div id="formStatus"></div>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Nayum Sayyad — Data Analyst & Aspiring Data Engineer</p>
+</footer>
+
+<script>
+  // Scroll reveal animation
+  const reveals = document.querySelectorAll('.reveal');
+  function revealOnScroll() {
+    for (const reveal of reveals) {
+      const windowHeight = window.innerHeight;
+      const elementTop = reveal.getBoundingClientRect().top;
+      const revealPoint = 150;
+      if (elementTop < windowHeight - revealPoint) {
+        reveal.classList.add('show');
+      } else {
+        reveal.classList.remove('show');
+      }
+    }
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+
+  // Contact form submit handler (mock)
+function handleSubmit(e) {
+    e.preventDefault();
+
+    const status = document.getElementById('formStatus');
+    status.textContent = 'Sending...';
+
+    const formData = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        message: document.getElementById('message').value.trim()
+    };
+
+    fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            status.textContent = 'Thank you! Your message has been sent.';
+            document.getElementById('contactForm').reset();
+        } else {
+            status.textContent = 'Error: ' + (data.error || 'Unknown error');
+        }
+    })
+    .catch(err => {
+        status.textContent = 'Failed to send message.';
+        console.error(err);
+    });
+}
+
+</script>
+<script>
+fetch('http://localhost:5000/api/data')
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+        // Display in your HTML
+    });
+</script>
+
+</body>
+</html>
